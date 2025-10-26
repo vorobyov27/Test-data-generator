@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Data Generator</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <link rel="stylesheet" href="popup.css"> </head>
+<body>
+    <h4>Test Data Generator</h4>
+    
+    <select id="generatorType">
+        <option value="cpf">Brazilian CPF</option>
+        <option value="snils">Russian SNILS</option>
+        <option value="visa">Test VISA Card</option>
+        <option value="mastercard">Test MASTERCARD</option>
+        <option value="timestamp">Timestamp Converter</option>
+    </select>
+    
+    <button id="generateButton">Generate & Copy</button>
+    
+    <div id="outputContainer">
+        <div id="singleOutput" style="display:none;">
+            <div id="dataLabel"></div>
+            <div id="dataOutput">Push the button</div>
+        </div>
+        
+        <div id="cardOutput" style="display:none;">
+            <div class="card-field">
+                <label>Card Number</label>
+                <div class="card-value" id="cardNumber"></div>
+            </div>
+            <div class="card-field">
+                <label>Card Holder</label>
+                <div class="card-value" id="cardOwner"></div>
+            </div>
+            <div class="card-row">
+                <div class="card-field half-width">
+                    <label>Expiry (MM/YY)</label>
+                    <div class="card-value" id="cardExpiry"></div>
+                </div>
+                <div class="card-field half-width">
+                    <label>CVV/CVC</label>
+                    <div class="card-value" id="cardCVV"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="timestampOutput" style="display:none;">
+            <div class="ts-field">
+                <label>Current System Timestamp (ms)</label>
+                <div class="ts-value" id="currentTimestampValue"></div>
+            </div>
+
+            <div class="ts-field">
+                <label>Enter Timestamp (ms or s)</label>
+                <input type="text" id="inputTimestamp" placeholder="e.g., 1672531200000" />
+            </div>
+
+            <div class="ts-field">
+                <label>System Time Zone</label>
+                <div class="ts-value" id="systemTimeValue"></div>
+            </div>
+
+            <div class="ts-field">
+                <label>GMT+0 (UTC) Time Zone</label>
+                <div class="ts-value" id="gmtTimeValue"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="popup.js"></script> </body>
+</html>
